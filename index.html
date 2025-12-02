@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kalkulator</title>
+
+  <style>
+    body {
+      background-color: #e3f2fd;
+      font-family: Arial;
+      text-align: center;
+      padding-top: 50px;
+    }
+
+    #kalkulator {
+      width: 250px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    input {
+      width: 100%;
+      height: 40px;
+      font-size: 18px;
+      margin-bottom: 10px;
+      text-align: right;
+    }
+
+    button {
+      width: 50px;
+      height: 40px;
+      font-size: 16px;
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="kalkulator">
+  <input type="text" id="layar" disabled>
+
+  <br>
+  <button onclick="isi('7')">7</button>
+  <button onclick="isi('8')">8</button>
+  <button onclick="isi('9')">9</button>
+  <button onclick="isi('/')">÷</button>
+
+  <br>
+  <button onclick="isi('4')">4</button>
+  <button onclick="isi('5')">5</button>
+  <button onclick="isi('6')">6</button>
+  <button onclick="isi('*')">×</button>
+
+  <br>
+  <button onclick="isi('1')">1</button>
+  <button onclick="isi('2')">2</button>
+  <button onclick="isi('3')">3</button>
+  <button onclick="isi('-')">-</button>
+
+  <br>
+  <button onclick="isi('0')">0</button>
+  <button onclick="hapus()">C</button>
+  <button onclick="hitung()">=</button>
+  <button onclick="isi('+')">+</button>
+</div>
+
+<script>
+function isi(angka) {
+  document.getElementById("layar").value += angka;
+}
+
+function hapus() {
+  document.getElementById("layar").value = "";
+}
+
+function hitung() {
+  let hasil = eval(document.getElementById("layar").value);
+  document.getElementById("layar").value = hasil;
+}
+</script>
+
+</body>
+</html>
+
